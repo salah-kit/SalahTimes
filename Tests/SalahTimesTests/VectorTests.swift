@@ -45,10 +45,9 @@ struct VectorTests {
     }
   }
 
-  /// The vectors about a clock change, for daylight saving time or the day Apia skipped, expect
-  /// instants that don't depend on it. They would still pass, and test nothing, if it were gone
-  /// from the time-zone data. A change still to come can be cancelled, so no vector may depend on
-  /// one.
+  /// Without its clock change in the time-zone data, every daylight saving vector would still pass
+  /// and test nothing, and so would some about the day Apia skipped. A change still to come can be
+  /// cancelled, so no vector may depend on one.
   @Test("Vectors about a clock change cross one that has happened")
   func clockChanges() throws {
     let now = Date()
