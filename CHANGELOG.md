@@ -32,6 +32,9 @@ All notable changes to this project are documented here. The format follows
 - Document the release process in CONTRIBUTING, and point contributors to the open
   `help wanted` comparisons.
 
+- Check that each daylight saving vector still crosses a clock change, and that no vector depends
+  on one still to come, which can be cancelled.
+
 ### Changed
 
 - Suggest `isna` for the United States, the Fiqh Council of North America's 2017

@@ -45,6 +45,31 @@ struct VectorTests {
     }
   }
 
+  /// A daylight saving vector expects the same instants as its fixed-offset twin, so it would
+  /// still pass, and test nothing, if a government cancelled its clock change. A change still to
+  /// come can be cancelled, so no vector may depend on one.
+  @Test("Daylight saving vectors cross a clock change that has happened")
+  func clockChanges() throws {
+    let now = Date()
+    let oneDay: TimeInterval = 86_400
+    var crossings = 0
+    for vector in Self.catalog.times {
+      let timeZone = try #require(TimeZone(identifier: vector.timeZone), "\(vector.timeZone)")
+      let day = Date(timeIntervalSince1970: TimeInterval(Self.daysSince1970(vector.day)) * oneDay)
+      // The vector's day and the days around it, in any zone.
+      let change = timeZone.nextDaylightSavingTimeTransition(after: day - 2 * oneDay)
+        .flatMap { $0 < day + 3 * oneDay ? $0 : nil }
+      if vector.id.hasPrefix("dst-") && !vector.timeZone.hasPrefix("Etc/") {
+        #expect(change != nil, "\(vector.id): \(vector.timeZone) has no clock change there")
+        crossings += 1
+      }
+      if let change {
+        #expect(change <= now, "\(vector.id): its clock change, at \(change), is still to come")
+      }
+    }
+    #expect(crossings > 0, "times/dst.json has vectors in zones with daylight saving time")
+  }
+
   @Test("Calculations fail as the vectors expect", arguments: VectorTests.catalog.errors)
   func errors(_ vector: ErrorVector) throws {
     let timeZone = try #require(TimeZone(identifier: vector.timeZone), "\(vector.timeZone)")

@@ -153,6 +153,8 @@ The output is deterministic: running it twice gives identical files. It prints t
 
 Time zones come from Python's `zoneinfo` (the system's tz database). The expected instants don't depend on the tz database's version, because the time zone only picks the transit nearest local noon (algorithm section 5), and a change of an hour or two can't change which transit that is.
 
+What `times/dst.json` covers does depend on it. If a government cancelled one of its clock changes, its vectors would still pass but no longer cross a change. So every vector near a clock change uses one that has happened, because one still to come can be cancelled, and the Swift runner fails when a daylight saving vector's change is missing or still to come.
+
 ## Where the expectations come from
 
 Every expected value comes from the reference implementation. It follows `docs/algorithm.md` section by section and names the section in each function. Its Umm al-Qura Ramadan table (for the Ramadan rule) was derived from Foundation's `Calendar(identifier: .islamicUmmAlQura)` and Java's `HijrahChronology` (`islamic-umalqura`); the two agree on every Ramadan from 1445 to 1449 (2024 to 2028), and the Ramadan vectors use only those years. (Outside 1300 to 1600 AH, algorithm section 8.7 falls back to the arithmetic `islamic-civil` calendar; no vector depends on it.)
