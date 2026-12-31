@@ -761,7 +761,10 @@ struct EngineTests {
       (51.5074, -0.1278, "Europe/London", "GMT"),
       (40.7128, -74.006, "America/New_York", "Etc/GMT+5"),
     ]
+    let summer = Date(timeIntervalSince1970: 1_782_907_200)  // 2026-07-01T12:00:00Z
     for (latitude, longitude, zone, fixedZone) in pairs {
+      let offsets = try [zone, fixedZone].map { try Self.zone($0).secondsFromGMT(for: summer) }
+      #expect(offsets[0] != offsets[1], "\(zone) has no daylight saving time to test")
       let exact = try Self.times(latitude, longitude, zone, dayText, Self.unrounded)
       let exactFixed = try Self.times(latitude, longitude, fixedZone, dayText, Self.unrounded)
       let rounded = try Self.times(

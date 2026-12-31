@@ -153,7 +153,7 @@ The output is deterministic: running it twice gives identical files. It prints t
 
 Time zones come from Python's `zoneinfo` (the system's tz database). The expected instants don't depend on the tz database's version, because the time zone only picks the transit nearest local noon (algorithm section 5), and a change of an hour or two can't change which transit that is.
 
-What `times/dst.json` covers does depend on it. If a government cancelled one of its clock changes, its vectors would still pass but no longer cross a change. So every vector near a clock change uses one that has happened, because one still to come can be cancelled, and the Swift runner fails when a daylight saving vector's change is missing or still to come.
+Two sets of vectors do depend on it for what they cover: `times/dst.json`, and the day Pacific/Apia skipped in `times/date-line-equator.json`. Without their clock change in the tz database, they would still pass but no longer cross one. So the Swift runner fails when such a vector's change is missing, and when any vector is near a change still to come, because a government can cancel it.
 
 ## Where the expectations come from
 

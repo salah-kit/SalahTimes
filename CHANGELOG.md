@@ -32,8 +32,8 @@ All notable changes to this project are documented here. The format follows
 - Document the release process in CONTRIBUTING, and point contributors to the open
   `help wanted` comparisons.
 
-- Check that each daylight saving vector still crosses a clock change, and that no vector depends
-  on one still to come, which can be cancelled.
+- Check that the vectors about a clock change still cross one, and that no vector depends on one
+  still to come, which can be cancelled.
 
 ### Changed
 
